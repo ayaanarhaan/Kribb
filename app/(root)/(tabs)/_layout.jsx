@@ -1,24 +1,97 @@
 import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
+import { useUserStore } from "@/store/useStore";
+import { Platform } from "react-native";
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
-export default function TabLayout() {
+function AndroidLayout() {
+
+  const isAdmin = useUserStore((state) => state.isAdmin);
+  return (
+    <Tabs screenOptions={{
+      headerShown: false,
+    }}>
+      <Tabs.Screen
+       name="index"
+       options={{
+        title:"Home",
+        tabBarIcon: ({color, size}) => {
+           return <Ionicons name="home" color={color} size={size} />
+        },
+       }}
+       />
+      <Tabs.Screen
+       name="search"
+       options={{
+        title:"Search",
+        tabBarIcon: ({color, size}) => {
+           return <Ionicons name="search" color={color} size={size} />
+        },
+       }}
+       />
+      <Tabs.Screen
+       name="create"
+       options={{
+        title:"Create",
+        href: isAdmin ? undefined : null,
+        tabBarIcon: ({color, size}) => {
+           return <Ionicons name="add-circle" color={color} size={size} />
+        },
+       }}
+       />
+      <Tabs.Screen
+       name="saved"
+       options={{
+        title:"Saved",
+        tabBarIcon: ({color, size}) => {
+           return <Ionicons name="heart" color={color} size={size} />
+        },
+       }}
+       />
+      <Tabs.Screen
+       name="profile"
+       options={{
+        title:"Profile",
+        tabBarIcon: ({color, size}) => {
+           return <Ionicons name="person" color={color} size={size} />
+        },
+       }}
+       />
+    </Tabs>
+  );
+}
+function IOSLayout() {
+
+  const isAdmin = useUserStore((state) => state.isAdmin);
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
         <Label>Home</Label>
-        <Icon src={require("../../../assets/images/home.png")} sf="house.fill" />
+        <Icon sf="house.fill" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="search">
         <Label>Search</Label>
-        <Icon sf="magnifyingglass" drawable="ic_search" />
+        <Icon sf="magnifyingglass" />
       </NativeTabs.Trigger>
+      {/* Create Property */}
+      {isAdmin && (
+        <NativeTabs.Trigger name="create">
+          <Label>Create Property</Label>
+          <Icon sf="plus.circle.fill" />
+        </NativeTabs.Trigger>
+      ) }
       <NativeTabs.Trigger name="saved">
         <Label>Saved</Label>
-        <Icon src={require("../../../assets/images/heart.png")} sf="heart.fill" />
+        <Icon sf="heart.fill" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profile">
         <Label>Profile</Label>
-        <Icon src={require("../../../assets/images/user.png")} sf="person.fill" />
+        <Icon sf="person.fill" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );
+
+}
+export default function TabsLayout() {
+  return Platform.OS === "android" ? <AndroidLayout /> : <IOSLayout />;
 }
