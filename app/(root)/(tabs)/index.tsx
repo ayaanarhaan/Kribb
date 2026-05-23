@@ -6,7 +6,14 @@ import { useUser } from "@clerk/expo";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { FlatList, Image, Text, TouchableOpacity, View, ActivityIndicator } from "react-native";
+import {
+    ActivityIndicator,
+    FlatList,
+    Image,
+    Text,
+    TouchableOpacity,
+    View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
@@ -24,7 +31,7 @@ export default function HomeScreen() {
       const { data: featuredData } = await supabase
         .from("properties")
         .select("*")
-        .eq("is_featured", true)
+        .eq("is_featured", false)
         .order("created_at", { ascending: false });
 
       const { data: recommendedData } = await supabase
@@ -54,57 +61,67 @@ export default function HomeScreen() {
         contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
-          <View >
+          <View>
             {/* Header */}
-            <View className="flex-row items-center justify-between ps-5 pt-4 pb-5" >
+            <View className="flex-row items-center justify-between ps-5 pt-4 pb-5">
               <Image
                 source={require("@/assets/images/kribb.png")}
                 style={{ width: 90, height: 36 }}
                 resizeMode="contain"
-
               />
               <View className="items-end p-4">
                 <Text>Good Morning 👏</Text>
-                <Text className="text-gray-900 font-bold text-base">{user?.firstName || "User"}</Text>
+                <Text className="text-gray-900 font-bold text-base">
+                  {user?.firstName || "User"}
+                </Text>
               </View>
             </View>
 
             {/* Search bar */}
             <TouchableOpacity
-            onPress={() => router.push("/(root)/(tabs)/search")}
-            className="mx-5 mb-6 flex-row items-center bg-white rounded-2xl px-4 py-3 gap-3 "
-            style={{
-              shadowColor: "#000",
-              shadowOffset: { width: 0, height: 1 },
-              shadowOpacity: 0.06,
-              shadowRadius: 6,
-              elevation: 2,
-            }}
+              onPress={() => router.push("/(root)/(tabs)/search")}
+              className="mx-5 mb-6 flex-row items-center bg-white rounded-2xl px-4 py-3 gap-3 "
+              style={{
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.06,
+                shadowRadius: 6,
+                elevation: 2,
+              }}
             >
               <Ionicons name="search" size={20} color="#9CA3AF" />
-              <Text className="text-gray-500 text-sm flex-1">Search for properties, cites....</Text>
+              <Text className="text-gray-500 text-sm flex-1">
+                Search for properties, cites....
+              </Text>
               <TouchableOpacity
-                onPress={() => router.push("/(root)/(tabs)/search?openFilters=true")}
-                className="w-8 h-8 bg-blue-600 rounded-xl items-center justify-center">
+                onPress={() =>
+                  router.push("/(root)/(tabs)/search?openFilters=true")
+                }
+                className="w-8 h-8 bg-blue-600 rounded-xl items-center justify-center"
+              >
                 <Ionicons name="options-outline" size={20} color="white" />
               </TouchableOpacity>
             </TouchableOpacity>
 
             {/* Featured section */}
             <View className="mb-6">
-              <Text className="text-gray-900 text-lg font-bold px-5 mb-4">Featured</Text>
+              <Text className="text-gray-900 text-lg font-bold px-5 mb-4">
+                Featured
+              </Text>
               {loading ? (
-                <ActivityIndicator size="small" color="#3B82F6" className="py-10" />
+                <ActivityIndicator
+                  size="small"
+                  color="#3B82F6"
+                  className="py-10"
+                />
               ) : (
                 <FlatList
                   data={featured}
                   keyExtractor={(item) => item.id}
-                  renderItem={({ item }) => <FeaturedCard
-                  property={item} />}
+                  renderItem={({ item }) => <FeaturedCard property={item} />}
                   horizontal
-                  showsVerticalScrollIndicator={false}
+                  showsHorizontalScrollIndicator={false}
                   contentContainerStyle={{ paddingHorizontal: 20 }}
-                  scrollEnabled={false}
                 />
               )}
             </View>
@@ -113,7 +130,6 @@ export default function HomeScreen() {
             <Text className="text-gray-900 text-lg font-bold px-5 mb-4">
               Recommended
             </Text>
-
           </View>
         }
         renderItem={({ item }) => (
@@ -121,7 +137,8 @@ export default function HomeScreen() {
             <PropteryCard property={item} />
           </View>
         )}
-        ListEmptyComponent={!loading ? (
+        ListEmptyComponent={
+          !loading ? (
             <View className="items-center py-10">
               <Text className="text-gray-400">No properties found</Text>
             </View>
